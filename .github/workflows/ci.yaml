@@ -6,7 +6,19 @@ on:
     paths:
       - 'src/**'
   workflow_dispatch:
-      
+    inputs:
+      traceparent:
+        description: Trace context traceparent
+        required: false
+        type: string
+      tracestate:
+        description: Trace context tracestate
+        required: false
+        type: string
+      baggage:
+        description: Trace context baggage
+        required: false
+        type: string
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -25,6 +37,7 @@ jobs:
           secrets_to_redact: '${{ github.token }}
 
             ${{ secrets.ACTIONS_GITHUB_TOKEN }}'
+          only_job: true
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: sudo apt-get update && sudo apt-get install devscripts debhelper
       - run: echo "::set-output name=version::$(cat ./DEBIAN/control | grep 'Version' | awk -F\  '{print $2}')"
