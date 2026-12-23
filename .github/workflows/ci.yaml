@@ -37,7 +37,7 @@ jobs:
           secrets_to_redact: '${{ github.token }}
 
             ${{ secrets.ACTIONS_GITHUB_TOKEN }}'
-          only_job: true
+          is_finally_job: true
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: sudo apt-get update && sudo apt-get install devscripts debhelper
       - run: echo "::set-output name=version::$(cat ./DEBIAN/control | grep 'Version' | awk -F\  '{print $2}')"
